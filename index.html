@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow Studio | Salon and Beauty Parlour</title>
+<meta name="description" content="Hair, skin and bridal care. See our prices and book your appointment on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#3a1d3b;
+  --orchid:#b8487a;
+  --blush:#f8e7ec;
+  --white:#fffafb;
+  --ink:#2a1a2b;
+  --muted:#6f5a70;
+  --line:#e7d3da;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orchid);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;color:var(--plum)}
+h2{font-size:2.2rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:55ch}
+.btn{display:inline-block;background:var(--orchid);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;border:0;font-size:1rem;font-family:inherit;cursor:pointer}
+.btn:hover{background:#9c3866}
+.btn.ghost{background:transparent;color:var(--plum);border:2px solid var(--plum)}
+.btn.ghost:hover{background:var(--plum);color:#fff}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.6rem;color:var(--plum);text-decoration:none}
+nav{display:flex;gap:20px;align-items:center}
+nav a{text-decoration:none;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--orchid)}
+nav .btn{padding:8px 18px;color:#fff;font-size:.9rem}
+@media(max-width:640px){nav a.hide{display:none}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:52px 0 64px;
+  background:radial-gradient(circle at 85% 15%,rgba(184,72,122,.6),transparent 45%),
+             radial-gradient(circle at 5% 95%,rgba(184,72,122,.3),transparent 40%),var(--plum)}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:800px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.hero h1{color:#fff;font-size:clamp(2.9rem,10vw,5.2rem);line-height:1.02;max-width:11ch;margin-bottom:18px}
+.hero .lead{color:#ecd8e2;max-width:44ch;margin-bottom:28px;font-size:1.12rem}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{padding:16px 30px;font-size:1.05rem}
+.hero .btn.ghost{color:#fff;border-color:#fff}
+.hero .btn.ghost:hover{background:#fff;color:var(--plum)}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:30px;color:#ecd8e2;font-size:.95rem}
+.trust li::before{content:"✓ ";color:#f2a7c3;font-weight:700}
+.hero-art{position:relative;width:100%;max-width:340px;margin:0 auto}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:6px solid rgba(255,255,255,.18);
+  background:linear-gradient(160deg,#e3a3bb,#b8487a 45%,#5a2650)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:8px;bottom:28px;background:#fff;color:var(--plum);padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:.85rem;line-height:1.35}
+.badge strong{display:block;font-size:1rem}
+@media(min-width:800px){.badge{left:-28px}}
+
+/* Services as a price list */
+.price-list{list-style:none;border-top:1px solid var(--line)}
+.price-list li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.price-list .name{font-weight:700}
+.price-list .note{display:block;color:var(--muted);font-size:.9rem;font-weight:400}
+.price-list .cost{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--orchid);white-space:nowrap}
+.group{font-family:var(--serif);font-size:1.5rem;color:var(--plum);margin:28px 0 8px}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(3,1fr)}}
+.tile{aspect-ratio:1/1;border-radius:10px;overflow:hidden;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:700;font-size:.9rem}
+.tile img{width:100%;height:100%;object-fit:cover}
+.t1{background:linear-gradient(160deg,#b8487a,#3a1d3b)}
+.t2{background:linear-gradient(160deg,#d98aa9,#8b3a62)}
+.t3{background:linear-gradient(160deg,#6b3b6e,#2a1a2b)}
+.t4{background:linear-gradient(160deg,#c9577a,#5a2650)}
+.t5{background:linear-gradient(160deg,#9c5d8c,#3a1d3b)}
+.t6{background:linear-gradient(160deg,#e0a1b8,#a1426d)}
+
+/* Booking */
+.book{background:var(--blush)}
+.book form{display:grid;gap:14px;max-width:520px}
+label{font-weight:700;font-size:.95rem;display:block;margin-bottom:4px}
+input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:.9rem;color:var(--muted)}
+#preview{background:#fff;border-left:4px solid var(--orchid);padding:12px 16px;border-radius:6px;font-size:.92rem;white-space:pre-line;color:var(--muted)}
+
+/* Reviews */
+.quotes{display:grid;gap:22px}
+@media(min-width:700px){.quotes{grid-template-columns:repeat(3,1fr)}}
+blockquote{border-left:4px solid var(--orchid);padding-left:16px}
+blockquote p{font-family:var(--serif);font-size:1.25rem;color:var(--plum);line-height:1.35}
+blockquote footer{margin-top:8px;font-size:.9rem;color:var(--muted)}
+
+/* Visit */
+.visit{display:grid;gap:28px}
+@media(min-width:700px){.visit{grid-template-columns:1fr 1fr}}
+.hours{list-style:none;max-width:320px}
+.hours li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.contact a{display:block;margin-bottom:10px;font-weight:500}
+.map{border-radius:10px;border:0;width:100%;min-height:260px;background:var(--blush)}
+
+footer.site{background:var(--plum);color:#e9d3df;text-align:center;padding:28px 20px;font-size:.9rem}
+footer.site a{color:#fff}
+
+/* Floating WhatsApp button */
+.float{position:fixed;right:16px;bottom:16px;z-index:30;background:#1fa855;color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Glow Studio</a>
+    <nav>
+      <a class="hide" href="#services">Services</a>
+      <a class="hide" href="#gallery">Our work</a>
+      <a class="hide" href="#visit">Visit us</a>
+      <a class="btn" href="#book">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Look good. Feel like yourself.</h1>
+      <p class="lead">Hair, skin and bridal care by trained stylists. Choose your service and send your booking on WhatsApp in under a minute.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Book on WhatsApp</a>
+        <a class="btn ghost" href="#services">See prices</a>
+      </div>
+      <ul class="trust">
+        <li>Trained stylists</li>
+        <li>Clean, sanitised tools</li>
+        <li>Booking in 1 minute</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="arch">
+        <!-- Put your best photo at images/hero.jpg. If the file is missing, the pink shape shows instead. -->
+        <img src="images/hero.jpg" alt="Stylist at work in Glow Studio" onerror="this.style.display='none'">
+      </div>
+      <div class="badge">Open today<strong>10:00 AM to 8:00 PM</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Services and prices</h2>
+    <p class="sub">Clear prices, no surprises. Final price may change slightly for long or thick hair.</p>
+
+    <h3 class="group">Hair</h3>
+    <ul class="price-list">
+      <li><span class="name">Haircut<span class="note">Wash and styling included</span></span><span class="cost">₹300</span></li>
+      <li><span class="name">Hair spa<span class="note">Deep conditioning and scalp massage</span></span><span class="cost">₹900</span></li>
+      <li><span class="name">Hair colour<span class="note">Global colour, per application</span></span><span class="cost">₹1,500</span></li>
+    </ul>
+
+    <h3 class="group">Skin</h3>
+    <ul class="price-list">
+      <li><span class="name">Cleanup<span class="note">45 minutes</span></span><span class="cost">₹600</span></li>
+      <li><span class="name">Facial<span class="note">Glow or anti-tan, 60 minutes</span></span><span class="cost">₹1,200</span></li>
+      <li><span class="name">Threading<span class="note">Eyebrows and upper lip</span></span><span class="cost">₹80</span></li>
+    </ul>
+
+    <h3 class="group">Bridal and hands</h3>
+    <ul class="price-list">
+      <li><span class="name">Bridal makeup<span class="note">Trial included. Book 2 weeks ahead</span></span><span class="cost">₹8,000</span></li>
+      <li><span class="name">Manicure and pedicure<span class="note">Together</span></span><span class="cost">₹900</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="gallery" style="background:var(--blush)">
+  <div class="wrap">
+    <h2>Our work</h2>
+    <p class="sub">A few recent looks from the studio.</p>
+    <div class="gallery">
+      <!-- To use a real photo, replace a tile's text with:
+           <img src="images/photo1.jpg" alt="Bridal makeup look"> -->
+      <div class="tile t1">Bridal makeup</div>
+      <div class="tile t2">Hair colour</div>
+      <div class="tile t3">Hair spa</div>
+      <div class="tile t4">Party makeup</div>
+      <div class="tile t5">Haircut and styling</div>
+      <div class="tile t6">Glow facial</div>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="book">
+  <div class="wrap">
+    <h2>Book your appointment</h2>
+    <p class="sub">Fill this in and tap the button. WhatsApp opens with your booking already written. We will reply to confirm.</p>
+
+    <form id="bookForm">
+      <div>
+        <label for="cname">Your name</label>
+        <input id="cname" type="text" placeholder="Priya" required autocomplete="name">
+      </div>
+      <div>
+        <label for="service">Service</label>
+        <select id="service" required>
+          <option value="">Choose a service</option>
+          <option>Haircut</option>
+          <option>Hair spa</option>
+          <option>Hair colour</option>
+          <option>Cleanup</option>
+          <option>Facial</option>
+          <option>Threading</option>
+          <option>Bridal makeup</option>
+          <option>Manicure and pedicure</option>
+        </select>
+      </div>
+      <div class="row">
+        <div>
+          <label for="date">Date</label>
+          <input id="date" type="date" required>
+        </div>
+        <div>
+          <label for="time">Time</label>
+          <select id="time" required>
+            <option value="">Choose a time</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div id="preview" aria-live="polite">Your message will appear here.</div>
+      <button class="btn" type="submit">Send booking on WhatsApp</button>
+      <p class="hint">Your booking is sent only when you press Send in WhatsApp.</p>
+    </form>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <p class="sub">Replace these with real reviews from your clients.</p>
+    <div class="quotes">
+      <blockquote>
+        <p>My hair spa was worth every rupee. The stylist explained everything.</p>
+        <footer>Neha, hair spa</footer>
+      </blockquote>
+      <blockquote>
+        <p>Booked on WhatsApp in a minute and they confirmed straight away.</p>
+        <footer>Ritu, facial</footer>
+      </blockquote>
+      <blockquote>
+        <p>My bridal look stayed perfect for the whole day.</p>
+        <footer>Anjali, bridal makeup</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="background:var(--blush)">
+  <div class="wrap">
+    <h2>Visit us</h2>
+    <p class="sub">Walk-ins are welcome when we have a free chair, but booking guarantees your time.</p>
+    <div class="visit">
+      <div>
+        <h3 class="group" style="margin-top:0">Opening hours</h3>
+        <ul class="hours">
+          <li><span>Monday to Saturday</span><span>10:00 AM to 8:00 PM</span></li>
+          <li><span>Sunday</span><span>11:00 AM to 6:00 PM</span></li>
+        </ul>
+        <h3 class="group">Contact</h3>
+        <div class="contact">
+          <a id="callLink" href="#">Call us</a>
+          <a id="waLink" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a id="igLink" href="#" target="_blank" rel="noopener">Follow us on Instagram</a>
+          <p>Shop 12, Main Market Road, Your City</p>
+        </div>
+      </div>
+      <div>
+        <!-- Replace the src below with the salon's Google Maps embed link:
+             Google Maps > Share > Embed a map > copy the src value -->
+        <iframe class="map" title="Map to Glow Studio" loading="lazy" src="https://www.google.com/maps?q=salon&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <p>© 2026 Glow Studio. All rights reserved.</p>
+  <p>Website by <a href="https://sumitdev-g.github.io" target="_blank" rel="noopener">Sumit</a></p>
+</footer>
+
+<a class="float" id="floatWa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+
+<script>
+/* ===== EDIT THESE FOR EACH SALON ===== */
+var CONFIG = {
+  salon: "Glow Studio",
+  whatsapp: "+918788596404",   // 91 + 10-digit number, no spaces or plus sign
+  phone: "+918788596404",
+  instagram: "https://instagram.com/yoursalon"
+};
+/* ===================================== */
+
+var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function niceDate(value){
+  if(!value){ return ""; }
+  var p = value.split("-");
+  return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+}
+
+function buildMessage(){
+  var n = document.getElementById("cname").value.trim();
+  var s = document.getElementById("service").value;
+  var d = niceDate(document.getElementById("date").value);
+  var t = document.getElementById("time").value;
+  return "Hello " + CONFIG.salon + ", I want to book an appointment.\n\n" +
+    "Name: " + (n || "-") + "\n" +
+    "Service: " + (s || "-") + "\n" +
+    "Date: " + (d || "-") + "\n" +
+    "Time: " + (t || "-");
+}
+
+function waLink(text){
+  return "https://wa.me/" + CONFIG.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+}
+
+// Contact links
+document.getElementById("callLink").href = "tel:" + CONFIG.phone;
+document.getElementById("waLink").href = waLink("Hello " + CONFIG.salon + ", I have a question.");
+document.getElementById("igLink").href = CONFIG.instagram;
+document.getElementById("floatWa").href = waLink("Hello " + CONFIG.salon + ", I have a question.");
+
+// Block past dates
+var today = new Date();
+var mm = String(today.getMonth() + 1).padStart(2, "0");
+var dd = String(today.getDate()).padStart(2, "0");
+document.getElementById("date").min = today.getFullYear() + "-" + mm + "-" + dd;
+
+// Live preview of the WhatsApp message
+var fields = ["cname","service","date","time"];
+function updatePreview(){
+  document.getElementById("preview").textContent = buildMessage();
+}
+fields.forEach(function(id){
+  document.getElementById(id).addEventListener("input", updatePreview);
+});
+updatePreview();
+
+// Send
+document.getElementById("bookForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  window.open(waLink(buildMessage()), "_blank");
+});
+</script>
+</body>
+</html>
